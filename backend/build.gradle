@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.fittrack'
-version = '0.0.1-SNAPSHOT'
+version = '1.1.0'
 
 java {
     sourceCompatibility = '17'
@@ -27,8 +27,27 @@ dependencies {
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 checkstyle {
     toolVersion = '10.12.4'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform {
+        excludeTags 'integration'
+    }
+}
+
+tasks.register('integrationTest', Test) {
+    description = 'Runs API tests against a separate PostgreSQL database.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'integration'
+    }
+    shouldRunAfter tasks.named('test')
+    outputs.upToDateWhen { false }
 }

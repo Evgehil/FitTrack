@@ -19,17 +19,19 @@ class ApiException implements Exception {
 }
 
 class FitTrackApi {
-  FitTrackApi()
-    : _http = Dio(
-        BaseOptions(
-          baseUrl: const String.fromEnvironment(
-            'FITTRACK_API_URL',
-            defaultValue: kDebugMode ? 'http://10.0.2.2:8080' : '',
-          ).replaceFirst(RegExp(r'/+$'), ''),
-          connectTimeout: const Duration(seconds: 8),
-          receiveTimeout: const Duration(seconds: 12),
-        ),
-      );
+  FitTrackApi({Dio? client})
+    : _http =
+          client ??
+          Dio(
+            BaseOptions(
+              baseUrl: const String.fromEnvironment(
+                'FITTRACK_API_URL',
+                defaultValue: kDebugMode ? 'http://10.0.2.2:8080' : '',
+              ).replaceFirst(RegExp(r'/+$'), ''),
+              connectTimeout: const Duration(seconds: 8),
+              receiveTimeout: const Duration(seconds: 12),
+            ),
+          );
 
   final Dio _http;
   String? token;
