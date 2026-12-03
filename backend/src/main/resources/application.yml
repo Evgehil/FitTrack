@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: fittrack-backend
+  datasource:
+    url: ${FITTRACK_DB_URL:jdbc:postgresql://localhost:5432/fittrack_db}
+    username: ${FITTRACK_DB_USER:fittrack}
+    password: ${FITTRACK_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 16
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+
+fittrack:
+  jwt-secret: ${FITTRACK_JWT_SECRET}
+  admin-email: ${FITTRACK_ADMIN_EMAIL:}
+  admin-password: ${FITTRACK_ADMIN_PASSWORD:}

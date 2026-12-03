@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FitTrack · сервер",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "com.fittrack.FitTrackApplication",
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/backend/.env",
+      "args": ["--server.address=127.0.0.1"]
+    },
+    {
+      "name": "FitTrack · Android-эмулятор",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/mobile-app",
+      "program": "${workspaceFolder}/mobile-app/lib/main.dart",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "FitTrack · Android по USB",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/mobile-app",
+      "program": "${workspaceFolder}/mobile-app/lib/main.dart",
+      "flutterMode": "debug",
+      "toolArgs": ["--dart-define=FITTRACK_API_URL=http://127.0.0.1:8080"]
+    }
+  ]
+}
