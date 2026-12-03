@@ -1,6 +1,7 @@
 # Backend (Java)
 backend/build/
 backend/.gradle/
+backend/bin/
 *.jar
 *.class
 
@@ -11,7 +12,10 @@ mobile-app/.packages
 
 # IDE
 .idea/
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/extensions.json
+backend/.env
 
 # Node
 node_modules/
@@ -19,3 +23,5 @@ node_modules/
 # OS
 .DS_Store
 Thumbs.db
+# Backend Gradle Wrapper
+!backend/gradle/wrapper/gradle-wrapper.jar
